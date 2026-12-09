@@ -1,4 +1,4 @@
-Trace the workflow of this method and evaluate if you could rewrite everything in this workflow pure pythoni, and adapt in in custom simulation that share some similarity as cosolvent MD but use different molecules and with a different sampling stregegy. 
+Trace the workflow of this method, map the dependencies and codebase, and evaluate if you could rewrite everything in this workflow pure pythoni, and adapt in in custom simulation that share some similarity as cosolvent MD but use different molecules and with a different sampling stregegy. 
 Inspect also the license of affected libraries.
 Write report and/or research files of this exploration and evaluation session under the same directory as this file.
 
