@@ -1,0 +1,74 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "share": "disabled",
+  "small_model": "synthetic/hf:zai-org/GLM-4.7-Flash",
+  "agent": {
+    "gsd-planner": { "model": "synthetic/hf:zai-org/GLM-5.3" },
+    "gsd-plan-checker": { "model": "synthetic/hf:zai-org/GLM-5.3" },
+    "gsd-phase-researcher": { "model": "synthetic/hf:zai-org/GLM-5.3" },
+    "gsd-roadmapper": { "model": "synthetic/hf:zai-org/GLM-5.3" },
+    "gsd-project-researcher": { "model": "synthetic/hf:zai-org/GLM-5.3" },
+    "gsd-research-synthesizer": { "model": "synthetic/hf:zai-org/GLM-5.3" },
+    "gsd-codebase-mapper": { "model": "synthetic/hf:zai-org/GLM-5.3" },
+    "gsd-executor": { "model": "synthetic/hf:deepseek-ai/DeepSeek-V4.1-Flash-1214" },
+    "gsd-debugger": { "model": "synthetic/hf:zai-org/GLM-5.3" },
+    "gsd-verifier": { "model": "synthetic/hf:zai-org/GLM-5.3-Flash" },
+    "gsd-integration-checker": { "model": "synthetic/hf:zai-org/GLM-5.3" },
+    "gsd-set-profile": { "model": "synthetic/hf:zai-org/GLM-4.7-Flash" },
+    "gsd-settings": { "model": "synthetic/hf:zai-org/GLM-4.7-Flash" },
+    "gsd-set-model": { "model": "synthetic/hf:zai-org/GLM-4.7-Flash" },
+    "cp-gsd-planner": { "model": "synthetic/hf:zai-org/GLM-5.3" },
+    "cp-gsd-plan-checker": { "model": "synthetic/hf:zai-org/GLM-5.3" },
+    "cp-gsd-phase-researcher": { "model": "synthetic/hf:zai-org/GLM-5.3" },
+    "cp-gsd-roadmapper": { "model": "synthetic/hf:zai-org/GLM-5.3" },
+    "cp-gsd-project-researcher": { "model": "synthetic/hf:zai-org/GLM-5.3" },
+    "cp-gsd-research-synthesizer": { "model": "synthetic/hf:zai-org/GLM-5.3" },
+    "cp-gsd-codebase-mapper": { "model": "synthetic/hf:zai-org/GLM-5.3" },
+    "cp-gsd-executor": { "model": "synthetic/hf:zai-org/GLM-5.3" },
+    "cp-gsd-debugger": { "model": "synthetic/hf:zai-org/GLM-5.3" },
+    "cp-gsd-verifier": { "model": "synthetic/hf:zai-org/GLM-5.3" },
+    "cp-gsd-integration-checker": { "model": "synthetic/hf:zai-org/GLM-5.3" },
+    "cp-gsd-set-profile": { "model": "synthetic/hf:zai-org/GLM-4.7-Flash" },
+    "cp-gsd-settings": { "model": "synthetic/hf:zai-org/GLM-4.7-Flash" },
+    "cp-gsd-set-model": { "model": "synthetic/hf:zai-org/GLM-4.7-Flash" }
+  },
+  "permission": {
+    "external_directory": {
+      "*": "ask",
+      "~/.local/share/opencode/tool-output/*": "allow",
+      "~/.local/share/opencode/plans/*": "allow",
+      "~/.config/opencode/get-shit-done/**": "allow"
+    },
+    "*": "ask",
+    "read": {
+      "*": "allow",
+      "*.env": "ask",
+      "*.env.*": "ask",
+      "*.env.example": "allow"
+    },
+    "bash": {
+      "*": "ask",
+      "git *": "allow",
+      "git push*": "ask",
+      "git pull*": "ask",
+      "git merge*": "ask",
+      "git rebase*": "ask",
+      "git reset*": "ask",
+      "git checkout*": "ask",
+      "npm *": "ask",
+      "rm *": "deny",
+      "rg *": "deny",
+      "pip *": "ask",
+      "pip3 *": "ask",
+      "apt *": "ask",
+      "mv *": "ask",
+      "conda *": "ask",
+      "wget *": "ask",
+      "curl *": "ask",
+      "python *": "ask"
+    },
+    "edit": {
+      "*": "ask"
+    }
+  }
+}

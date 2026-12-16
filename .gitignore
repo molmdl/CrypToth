@@ -3,5 +3,6 @@ DAIS/**
 adaptplans/0_explore/ci4c02111.pdf
 adaptplans/0_explore/ci4c02111_paper.txt
 __pycache__/
+run_oc.sh
 oc_logs/
 tmp/
