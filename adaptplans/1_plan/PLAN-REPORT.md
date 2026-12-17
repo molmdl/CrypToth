@@ -128,6 +128,12 @@ All writers/validators live in `adapted/common/io.py` with a small contract test
 
 ## 6. Execution conventions (binding, all tasks)
 
+- **Testing = stdlib `unittest` ONLY.** pytest is NOT installed in `py3` and installing is
+  forbidden (AGENTS.md). Write tests as plain `unittest.TestCase` classes (no
+  pytest-style fixtures/imports). Run: `python -m unittest discover -s adapted/tests
+  -p 'test_*.py' -v`. Any `python -m pytest ...` mention in a module plan means this
+  recipe. User-confirmed 2026-12-17: no pytest in this env.
+
 - `py3` env; run scripts with `python -u ...` when logging to file (buffered-log lesson).
 - Defaults as named constants in `adapted/common/constants.py`; nothing hardcodes frame
   counts, protein sizes, or residue ranges (D-12).
