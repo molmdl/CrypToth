@@ -6,3 +6,4 @@ __pycache__/
 run_oc.sh
 oc_logs/
 tmp/
+adapted/out/

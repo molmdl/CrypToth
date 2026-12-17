@@ -67,6 +67,22 @@ contribution.
 occupancy-grid voxel threshold (author's criterion: aim ≈20–30 raw clusters);
 |ID| ≥ 5 retention-rule scale verification.
 
+**D-8 backfill (M4 Task 1, 2026-12-17):** mode-A occupancy threshold
+`OCC_THRESHOLD_LFS = 5.080166852e-05` on the lig1 WHAM-weighted fraction
+grid.  Refined 48-point log sweep (1e-5...2e-4; raw per-probe and post-merge
+counts): the author's ≈20–30 raw-cluster band does **not** exist on this
+normalization (maximum 10 raw clusters).  Selected the knee/max-count
+plateau: 4.617e-5...5.590e-5 gives 10 raw / 10 post-merge clusters at each
+of 4 points; the locked value is its geometric midpoint.  Bracketing sweep
+points: 4.332e-5 (8 raw / 8 post-merge) and 5.958e-5 (8 / 8).  Deviation
+from the author's 20–30 criterion is documented in
+`adapted/out/pilot/lig1/threshold_sweep_refined.csv` (+ `.json`,
+`threshold_choice.json`).  The value is applied per run via
+`--occ-threshold`; **constants.py set = POST-CHECKPOINT**.  The |ID| >= 5
+retention scale is NOT finalized here: M2 pseudo-null admitted |ID| median
+2.13 / max 6.24 (unfiltered median 2.24 / max 10.96); retention/admission
+remains a Task-5 user-checkpoint decision (no matcher change).
+
 **D-9 Environment: `py3` is the primary env for ALL adapted code** (MDAnalysis replaces
 every rdkit use; no rdkit anywhere in the new toolchain). `prolif` runs the *original*
 cosmdanalyzer oracle only (recipe in PRELIM-TEST.md; always `python -u`).
