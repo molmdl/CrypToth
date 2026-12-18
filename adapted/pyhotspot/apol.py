@@ -114,21 +114,37 @@ def write_spot_pdb(path, sample, patch, frame_index=-1):
     return path
 
 
+PML_SPOT_COLORS = ("yellow", "green", "cyan", "magenta", "orange", "purple",
+                   "blue", "red", "pink", "teal", "brown", "grey", "lime")
+"""Distinct PyMOL named colors cycled over spots (>= 13 covers every
+run so far; extra spots reuse the cycle)."""
+
+
 def write_pml(path, pdb_filename, n_spots):
-    """Write a PyMOL loader for the APOL STP markers (own implementation)."""
-    script = f"""from pymol import cmd, stored
-load {pdb_filename}
-stored.ids = []
-cmd.iterate("(resn STP)", "stored.ids.append(resi)")
-hide lines, resn STP
-for sid in range(1, {int(n_spots)} + 1):
-    cmd.select("spot" + str(sid), "resn STP and resi " + str(sid))
-    cmd.show("spheres", "spot" + str(sid))
-    cmd.set("sphere_scale", "0.3", "spot" + str(sid))
-    cmd.set("sphere_transparency", "0.1", "spot" + str(sid))
-"""
+    """Write a version-agnostic PyMOL loader (PURE command language).
+
+    Deviation note (user checkpoint, 2026-12-18): the first implementation
+    embedded a multi-line Python for-loop (variable ``sid``) in the .pml —
+    PyMOL parses .pml lines independently, so the indented body raised
+    ``NameError: name 'sid' is not defined`` (user PyMOL 2.5). The original
+    oracle .pml only works because its loops are python ONE-LINERS —
+    version-fragile. This writer unrolls every spot into plain pml commands:
+    no python, no loops, no variables — runs on any PyMOL >= 2.0.
+    """
+    lines = [f"load {pdb_filename}", "hide lines, resn STP"]
+    for sid in range(1, int(n_spots) + 1):
+        color = PML_SPOT_COLORS[(sid - 1) % len(PML_SPOT_COLORS)]
+        sel = f"spot{sid}"
+        lines += [
+            f"select {sel}, resn STP and resi {sid}",
+            f"show spheres, {sel}",
+            f"color {color}, {sel}",
+            f"set sphere_scale, 0.3, {sel}",
+            f"set sphere_transparency, 0.1, {sel}",
+        ]
+    lines += ["deselect", ""]
     with open(path, "w") as handle:
-        handle.write(script)
+        handle.write("\n".join(lines))
     return path
 
 
