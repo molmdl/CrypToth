@@ -78,10 +78,23 @@ points: 4.332e-5 (8 raw / 8 post-merge) and 5.958e-5 (8 / 8).  Deviation
 from the author's 20–30 criterion is documented in
 `adapted/out/pilot/lig1/threshold_sweep_refined.csv` (+ `.json`,
 `threshold_choice.json`).  The value is applied per run via
-`--occ-threshold`; **constants.py set = POST-CHECKPOINT**.  The |ID| >= 5
+`--occ-threshold`; **locked into `adapted/common/constants.py`
+(2026-12-18) per the M4 user checkpoint (D-14)**.  The |ID| >= 5
 retention scale is NOT finalized here: M2 pseudo-null admitted |ID| median
 2.13 / max 6.24 (unfiltered median 2.24 / max 10.96); retention/admission
 remains a Task-5 user-checkpoint decision (no matcher change).
+
+**D-14 M4 checkpoint outcome (user, 2026-12-18: "pass, continue" after
+PyMOL acceptance).**  M4 Tasks 4–5 approved; defaults adopted:
+(i) extend the same pipeline to all 10 completed probes (fullset run);
+(ii) `OCC_THRESHOLD_LFS = 5.080166852e-05` locked into constants.py;
+(iii) `admitted=true` pre-filter remains the PRIMARY FF input
+(method-mirror); unfiltered sidecar kept;
+(iv) Ave.Score stays UNWEIGHTED (paper/plan text); the original R's
+count-weighted discrepancy stays documented (SUMMARY-M3), not adopted;
+(v) M5 weight-aware extension proceeds (wave 4).
+All five remain cheaply flippable (constants/flags); threshold re-sweep
+advised if any normalization choice changes.
 
 **D-9 Environment: `py3` is the primary env for ALL adapted code** (MDAnalysis replaces
 every rdkit use; no rdkit anywhere in the new toolchain). `prolif` runs the *original*

@@ -58,11 +58,19 @@ may be divided by the total probe heavy-atom count first and compared to
 OCC_THRESHOLD_SAMPLE directly (EXPLORE-REPORT 4 / calcmain
 to_detect_hotspot)."""
 
-OCC_THRESHOLD_LFS = None
+OCC_THRESHOLD_LFS = 5.080166852e-05
 """Mode-A occupancy threshold on the WHAM-weighted fraction grid.
-DELIBERATELY None: DECISIONS D-8 defers the value to empirical pilot
-calibration in M4 (target ~20-30 raw clusters on lig1).  The mode-A hotspot
-stage refuses to run until a value is supplied."""
+
+LOCKED 2026-12-18 per the M4 user checkpoint (DECISIONS D-14 approving the
+M4 Task-1 derivation, previously recorded as the D-8 backfill): refined
+48-point log sweep on the lig1 grid; the author's ~20-30 raw-cluster band
+does not exist on the WHAM-weighted normalization (max 10 raw clusters);
+value = geometric midpoint of the widest max-count plateau
+(4.617e-5...5.590e-5 -> 10 raw / 10 post-merge).  The mode-A hotspot stage
+refuses to run if this is None; --occ-threshold overrides per run.
+RE-SWEEP ADVISORY: if any weighting/normalization choice changes
+(e.g. M5 variants affecting accumulation), re-derive before trusting
+counts."""
 
 # --- Exposure (Shrake-Rupley approximation) -------------------------------
 SAS_PROBE_RADIUS_A = 1.4
