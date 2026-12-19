@@ -32,6 +32,21 @@ No water-only controls are stored on this machine (disk-footprint rationale).
   (end-to-end runs, determinism, sane shapes/curves). ID-score validation remains a
   documented gate.
 
+**D-2 UN-POSTPONED (user, 2026-12-19; see D-15).**  The control gate is revived and
+discharged for stage 2 by a user-provided **apo control ensemble** at the user-designated
+location `tmp/LFS-hrex/apo/` (`apo1us_0_pbc_0.pdb` + `apo1us_merged_fit.xtc`): 8
+independently equilibrated 1 µs runs from the SAME initial pre-equilibration structure,
+100 ps output stride, concatenated in run order; protein-only (0 HETATM); plain cMD —
+no weights, no rewording; construct IDENTICAL to the HREX case arms (121 Cα, resid 1–121,
+identical Cα resname sequence vs lig1).  This replaces the original paper's 5×5 ns
+water-only WAT runs (disk-footprint rationale made the original plan unattractive); the
+deviation is registered in every stage-2 method-facing document.  The deferred parts of
+D-2 live on: the **t0-vs-t1 repeat null test stays deferred** until the user's t1/t2/t3
+production repeats are symlinked (they are also the multi-run FF structure, D-15 §3).
+The stage-2 REAL case-vs-control comparison (weighted primary vs this apo control) is
+planned in `adaptplans/2_apo_control/2-PLAN.md` and reported in
+`adaptplans/2_apo_control/REPORT-FULL.md`.
+
 **D-3 Smoothing substitute for MARS (`earth()`): LOWESS via statsmodels** (already in `py3`).
 Documented as a deviation from the original in the tool docs; smoothing parameters
 cited from EXPLORE-REPORT §5.
@@ -95,6 +110,59 @@ count-weighted discrepancy stays documented (SUMMARY-M3), not adopted;
 (v) M5 weight-aware extension proceeds (wave 4).
 All five remain cheaply flippable (constants/flags); threshold re-sweep
 advised if any normalization choice changes.
+
+**D-15 Stage-2 apo-control upgrade (user, 2026-12-19 — APPROVED/FINAL).**  All decisions
+below are LOCKED for stage 2 (`adaptplans/2_apo_control/`); they supersede any conflicting
+default elsewhere in this file for stage-2 work.
+
+1. **Real comparison, WEIGHTED-PRIMARY semantics.**  Per probe, the PRIMARY arm is the
+   WHAM-weight-stratified case arm (M5 `pick_weighted_frames`, 500 frames, phase 0)
+   paired against the apo control (uniform, NO weights — plain cMD).  The asymmetry is
+   BY DESIGN: each arm represents its own system's ensemble (HREX+WHAM case vs plain-cMD
+   control).  The uniform-mirror case-vs-control (M2 `ligN_t0a` vs apo control) stays as a
+   labeled **SIDECAR** (`uniform_mirror_sidecar`) for validation traceability (D-5
+   history).  Present the weighted-primary as the methodological contribution; deviations
+   from the published method cited in every method-facing document.
+2. **Scope: all 10 completed probes in ONE executor run**, no intermediate user
+   checkpoint.  Labeling rules (D-2-style) extended: `real_weighted_primary` /
+   `uniform_mirror_sidecar` / `apo_vs_apo_machinery_null` on every stage-2 output;
+   stage-1 `machinery_null*` labels frozen.
+3. **No demux (affirmed).**  Content-based tracking + weight-capable arms make demux
+   unnecessary; demuxed HREX streams are λ-walks, not clean runs.  The multi-run FF
+   structure = the user's t1/t2/t3 repeats when they land (apo 8-run backbone supplies
+   the control-side run structure).  **Revisit trigger:** if retained-feature sparsity is
+   too low to score hotspots (all-probes-empty retained sets), flag it for a future user
+   decision — do not act.
+4. **CONTINGENCY PROTOCOL (mandatory in plans/reports).**  M5 pseudo-null evidence:
+   weighted arms' max admitted |ID| = 3.71 < the 5.0 retention.  If REAL
+   case-vs-control retained sets come out empty for some probes, the executor MUST
+   (a) report per-probe |ID| quantile tables (admitted + unfiltered), (b) flag
+   "calibration needed (D-8)" in the reports, (c) **NEVER silently lower
+   `ID_RETENTION_MIN`/`ADMIT_GATE`** — constants change only via a future user decision.
+   The unfiltered join is the labeled informative sidecar (M5 precedent), not the primary
+   method mirror.
+5. **Deliverables (user-specified).**  Stage dir `adaptplans/2_apo_control/` contains
+   `FLOWCHARTS.md` (SEPARATE: original CrypToth flowchart redrawn from EXPLORE-REPORT §2
+   + adapted flowchart with control arm & weighted primary + stage-by-stage
+   comparison/mapping table with deviation annotations), `REPORT-FULL.md` (adapted-method
+   report: method, deviations register, constants, sanity ladder, results),
+   `REPORT-BRIEF.md` (one-pager: headline results + gates), plus surgical sync edits to
+   this file (D-2 un-postpone + this D-15) and a stage-2 pointer in `PLAN-REPORT.md`.
+6. **Apo report wording (settled; reproduce verbatim):** "8 independently equilibrated
+   1 µs runs from the same initial structure, 100 ps output stride, concatenated;
+   protein-only; no reweighting."  Verified inventory facts (2026-12-19): 80,008 frames =
+   8 runs × 10,001 of 1 µs @ 100.0 ps (dt from XTC headers; t resets 0 at each 10,001st
+   frame), concatenated in run order, same initial pre-equilibration structure (run-start
+   Cα RMSDs 1.5–2.1 Å); 0 HETATM lines; 121 Cα, resid 1–121; Cα resname sequence identical
+   to lig1.  Frame counts remain DATA-DERIVED in all loaders (D-12); the inventory value
+   is used only as a fail-loudly contract check, never to generate indices.
+7. **FF join semantics upgrade.**  Real ID-residue tables join to the **merged fullset
+   hotspots (52 spots; `adapted/out/pilot/fullset/hotspot_residues.csv`)** = the
+   paper-faithful U-spots.  Per-(probe, merged-site) FF = the deliverable table
+   (+ ranking); per-lig pre-merge joins kept as labeled sidecars.  Zero-count spots are
+   emitted (Count=Ave=Cor=0) and logged — never dropped.  Stage-1 outputs are IMMUTABLE
+   for stage 2; new artifacts live under `adapted/out/control/**` (apo arms/nulls) and
+   `adapted/out/real/**` (real comparisons + FF).
 
 **D-9 Environment: `py3` is the primary env for ALL adapted code** (MDAnalysis replaces
 every rdkit use; no rdkit anywhere in the new toolchain). `prolif` runs the *original*
@@ -173,3 +241,9 @@ designated location must come from the user directly.
    documented future gates.
 4. `lig8` length anomaly (50,008 vs 30,008 frames) → every count/shape is data-derived
    (never hardcoded); `lig8` is the designated robustness case.
+5. **Stage 2 (D-15):** the control-arm substitution (8×1 µs apo cMD instead of the
+   original 5×5 ns WAT runs) and the weighted-primary/uniform-control asymmetry are
+   REGISTERED DEVIATIONS, cited in every method-facing document; ID-scale calibration
+   (`ID_RETENTION_MIN` vs the observed max admitted |ID| ≈ 3.7 on M5 weighted arms) is a
+   documented watch (D-15 §4) — constants change only by future user decision.  Stage-1
+   artifacts are immutable for stage 2 (hash-checked before/after).

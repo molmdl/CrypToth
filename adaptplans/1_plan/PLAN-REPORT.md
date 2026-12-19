@@ -170,3 +170,14 @@ All writers/validators live in `adapted/common/io.py` with a small contract test
 | `M2-PLAN.md` | `pydais/` (Cα frames, GUDHI PH, tracking, matching, ID machinery) | 2 |
 | `M4-PLAN.md` | pilot integration on lig1 (+lig8 robustness), oracle-comparison report, checkpoints | 3 |
 | `M5-PLAN.md` | WHAM-weight-aware extension (post-pilot, labeled methodological contribution) | 4 |
+
+## 10. Stage 2 (apo control) — pointer
+
+Stage-2 planning lives in `adaptplans/2_apo_control/`: executable plan `2-PLAN.md`
+(apo control arms + REAL weighted-primary case-vs-control for ALL 10 probes, uniform-mirror
+sidecar, apo-vs-apo machinery null, FF joins to the 52 merged fullset spots), plus
+`FLOWCHARTS.md`, `REPORT-FULL.md`, `REPORT-BRIEF.md` (number skeletons to be filled in
+stage 2). The §7 open gate "water-only control ensemble" is discharged by the user-provided
+apo cMD control (DECISIONS D-15; D-2 un-postponed); the t1-repeat null gate stays
+deferred. `ID_RETENTION_MIN`/`ADMIT_GATE` are unchanged by stage 2 (contingency protocol:
+report + flag, never silently retune).
